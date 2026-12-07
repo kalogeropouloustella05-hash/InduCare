@@ -1,0 +1,276 @@
+
+/* InduCare - Main Design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #17212F;
+    color: #FFFFFF;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Screen Navigation */
+
+.home-container,
+.services-container,
+.request-container,
+.confirmation-container,
+.map-container {
+    display: none;
+}
+
+.active-screen {
+    display: block;
+}
+
+/* Header */
+
+.header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.header h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: #FFFFFF;
+}
+
+.header span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #AAB7C7;
+}
+
+/* Home Screen */
+
+.home-container {
+    max-width: 600px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.home-container h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.home-container p {
+    color: #AAB7C7;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+/* Home Buttons */
+
+.home-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.home-buttons button {
+    background-color: #3B9BDB;
+    color: #FFFFFF;
+    border: none;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.home-buttons button:hover {
+    background-color: #2585C5;
+}
+
+/* Services Screen */
+
+.services-container {
+    max-width: 600px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.services-container h1 {
+    font-size: 28px;
+    margin-bottom: 35px;
+    line-height: 1.4;
+}
+
+.service-card {
+    background-color: #253449;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.service-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+}
+
+.service-card p {
+    color: #AAB7C7;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.service-button {
+    background-color: #3B9BDB;
+    color: #FFFFFF;
+    border: none;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Support Request Screen */
+
+.request-container {
+    max-width: 600px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.request-container h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+#supportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+#supportForm label {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#supportForm input,
+#supportForm select,
+#supportForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: #253449;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+#supportForm textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#supportForm input::placeholder,
+#supportForm textarea::placeholder {
+    color: #AAB7C7;
+}
+
+#supportForm button {
+    background-color: #3B9BDB;
+    color: #FFFFFF;
+    border: none;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+/* Back to Home Button */
+
+.back-button {
+    background-color: #34465D;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+/* Confirmation Screen */
+
+.confirmation-container {
+    max-width: 500px;
+    margin: 180px auto;
+    text-align: center;
+}
+
+.confirmation-container h1 {
+    font-size: 28px;
+    color: #FFFFFF;
+    margin-bottom: 25px;
+}
+
+.confirmation-container p {
+    color: #AAB7C7;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.confirmation-container button {
+    background-color: #3B9BDB;
+    color: #FFFFFF;
+    border: none;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+/* Interactive Map Screen */
+
+.map-container {
+    display: none;
+    max-width: 700px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.map-container h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.map-container p {
+    color: #AAB7C7;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+#serviceMap {
+    width: 100%;
+    height: 400px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #253449;
+} 
+.map-container.active-screen {
+    display: block;
+}

@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InduCare - Industrial Maintenance</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- Home Screen -->
+
+    <main class="home-container active-screen" id="home">
+
+        <header class="header">
+            <h2>InduCare</h2>
+            <span>INDUSTRIAL MAINTENANCE SERVICES</span>
+        </header>
+
+        <h1>Welcome to InduCare</h1>
+
+        <p>
+            Your trusted partner in industrial maintenance
+            and technical support.
+        </p>
+
+        <div class="home-buttons">
+            <button id="requestBtn">Submit a Request</button>
+            <button id="servicesBtn">Explore Services</button>
+            <button id="mapBtn">Find Service Locations</button>
+        </div>
+
+    </main>
+
+
+    <!-- Services Screen -->
+
+    <section class="services-container" id="services">
+
+        <h1>Explore our maintenance solutions</h1>
+
+        <div class="service-card">
+            <h2>Preventive Maintenance</h2>
+            <p>Regular inspections and maintenance to prevent equipment failures.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Repairs</h2>
+            <p>Reliable repair services to restore your industrial equipment.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Technical Diagnosis</h2>
+            <p>Accurate diagnosis to identify equipment problems and solutions.</p>
+        </div>
+
+        <button class="service-button">Request Technical Support</button>
+
+    </section>
+
+<!-- Support Request Screen -->
+
+<section class="request-container" id="request">
+    <button id="backHomeBtn" class="back-button">← Back to Home</button>
+
+    <h1>Support Request</h1>
+
+    <form id="supportForm">
+
+        <label for="equipment">Equipment Type</label>
+        <select id="equipment" required>
+            <option value="">Select equipment</option>
+            <option>Industrial Motor</option>
+            <option>Pump</option>
+            <option>Production Machine</option>
+            <option>Other</option>
+        </select>
+
+        <label for="problem">Problem Description</label>
+        <textarea id="problem" placeholder="Describe the problem..." required></textarea>
+
+        <label for="priority">Priority</label>
+        <select id="priority" required>
+            <option value="">Select priority</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Urgent</option>
+        </select>
+
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+
+</section>
+<!-- Confirmation Screen -->
+
+<section class="confirmation-container" id="confirmation">
+
+    <h1>Request Submitted!</h1>
+
+    <p>
+        Your support request has been submitted successfully.
+        Our technical team will contact you soon.
+    </p>
+
+    <button id="backToHomeBtn">Back to Home</button>
+
+</section>
+<!-- Interactive Map Screen -->
+
+<section class="map-container" id="map">
+
+    <button id="backMapHomeBtn" class="back-button">← Back to Home</button>
+
+    <h1>Service Locations</h1>
+
+    <p>Find technical support near you.</p>
+
+    <div id="serviceMap"></div>
+
+</section>
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Navigation Script -->
+ <script>
+ // Initialize Interactive Map
+
+let serviceMap;
+function openSupportForm() {
+
+    document.getElementById("map").classList.remove("active-screen");
+
+    document.getElementById("request").classList.add("active-screen");
+
+}
+
+function initializeMap() {
+
+    if (serviceMap) {
+        setTimeout(function() {
+            serviceMap.invalidateSize();
+        }, 200);
+        return;
+    }
+
+    serviceMap = L.map("serviceMap").setView([37.9838, 23.7275], 12);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(serviceMap);
+
+    L.marker([37.9838, 23.7275])
+        .addTo(serviceMap)
+        .bindPopup(`
+    <b>Service Point A</b><br>
+    Industrial Maintenance Support<br><br>
+    <button onclick="openSupportForm()">Request Support</button>
+`);
+
+    L.marker([37.9755, 23.7348])
+        .addTo(serviceMap)
+       .bindPopup(`
+    <b>Service Point B</b><br>
+    Technical Support Center<br><br>
+    <button onclick="openSupportForm()">Request Support</button>
+`); 
+
+}
+
+    const homeScreen = document.getElementById("home");
+    const servicesScreen = document.getElementById("services");
+    const requestScreen = document.getElementById("request");
+
+    // Home to Interactive Map
+
+document.getElementById("mapBtn").addEventListener("click", function() {
+
+    homeScreen.classList.remove("active-screen");
+    document.getElementById("map").classList.add("active-screen");
+
+    setTimeout(function() {
+        initializeMap();
+    }, 200);
+
+});
+
+// Interactive Map to Home
+
+document.getElementById("backMapHomeBtn").addEventListener("click", function() {
+
+    document.getElementById("map").classList.remove("active-screen");
+    homeScreen.classList.add("active-screen");
+
+});
+
+    
+
+    // Home to Services
+    document.getElementById("servicesBtn").addEventListener("click", function() {
+
+        homeScreen.classList.remove("active-screen");
+        servicesScreen.classList.add("active-screen");
+
+    });
+
+    // Home to Support Request
+    document.getElementById("requestBtn").addEventListener("click", function() {
+
+        homeScreen.classList.remove("active-screen");
+        requestScreen.classList.add("active-screen");
+
+    });
+
+    // Services to Support Request
+    document.querySelector(".service-button").addEventListener("click", function() {
+
+        servicesScreen.classList.remove("active-screen");
+        requestScreen.classList.add("active-screen");
+
+    });
+    
+    // Support Request to Home
+document.getElementById("backHomeBtn").addEventListener("click", function() {
+
+    requestScreen.classList.remove("active-screen");
+    homeScreen.classList.add("active-screen");
+
+});
+// Support Request Form Submission
+
+document.getElementById("supportForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    this.reset();
+
+    requestScreen.classList.remove("active-screen");
+    document.getElementById("confirmation").classList.add("active-screen");
+
+});
+// Confirmation Screen to Home
+
+document.getElementById("backToHomeBtn").addEventListener("click", function() {
+
+    document.getElementById("confirmation").classList.remove("active-screen");
+    homeScreen.classList.add("active-screen");
+
+});
+
+</script>
+    
+
+</body>
+</html>
